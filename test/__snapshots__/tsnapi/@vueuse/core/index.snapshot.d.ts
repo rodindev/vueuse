@@ -1160,6 +1160,7 @@ export interface UseSpeechRecognitionOptions extends ConfigurableWindow {
   interimResults?: boolean;
   lang?: MaybeRefOrGetter<string>;
   maxAlternatives?: number;
+  minConfidence?: number;
 }
 export interface UseSpeechRecognitionReturn extends Supportable {
   isListening: ShallowRef<boolean>;

@@ -34,5 +34,6 @@ useSpeechRecognition({
   lang: 'en-US',
   interimResults: true,
   continuous: true,
+  minConfidence: 0,
 })
 ```

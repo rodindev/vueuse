@@ -36,6 +36,13 @@ export interface UseSpeechRecognitionOptions extends ConfigurableWindow {
    * @default 1
    */
   maxAlternatives?: number
+  /**
+   * Minimum confidence required for a recognition result to be reported.
+   *
+   * @see https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionAlternative/confidence
+   * @default 0
+   */
+  minConfidence?: number
 }
 
 export interface UseSpeechRecognitionReturn extends Supportable {
@@ -61,6 +68,7 @@ export function useSpeechRecognition(options: UseSpeechRecognitionOptions = {}):
     interimResults = true,
     continuous = true,
     maxAlternatives = 1,
+    minConfidence = 0,
     window = defaultWindow,
   } = options
 
@@ -112,7 +120,10 @@ export function useSpeechRecognition(options: UseSpeechRecognitionOptions = {}):
 
     recognition.onresult = (event) => {
       const currentResult = event.results[event.resultIndex]
-      const { transcript } = currentResult[0]
+      const { transcript, confidence } = currentResult[0]
+
+      if (confidence < minConfidence)
+        return
 
       isFinal.value = currentResult.isFinal
       result.value = transcript
